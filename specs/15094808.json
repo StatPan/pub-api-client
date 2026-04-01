@@ -1,0 +1,1096 @@
+{
+  "api_id": "15094808",
+  "title": "금융위원회_주식시세정보",
+  "description": "주식시세정보는 한국거래소에서 제공하는 상장 주식 및 관련 증권의 실시간 시세 정보를 제공하는 데이터입니다.\\n주식, 수익증권, 신주인수권증권, 신주인수권증서 등 다양한 증권 종목의 시가, 종가, 고가, 저가, 거래량 등 상세 시세 항목을 포함하고 있습니다.\\n\\n이 데이터는 4개 오퍼레이션으로 구성되어 있습니다.\\n각 오퍼레이션은 다음과 같습니다.\\n\\n① 주식 시세 : 상장 주식의 시세 정보를 종목 코드 및 일자 기준으로 조회합니다.\\n② 수익증권 시세 : 상장된 수익증권의 시세 정보를 제공합니다.\\n③ 신주인수권증권 시세 : 신주인수권증권의 시세를 종목별로 조회할 수 있습니다.\\n④ 신주인수권증서 시세 : 신주인수권증서의 시세 정보를 조회합니다.\\n\\n데이터를 활용하는 예로는 등락률 순위로 정렬, 특정 날짜의 종가 기준 시세 조회, 거래량/거래대금 기준 인기 종목 분석 등이 있습니다.\\n\\n※ 데이터 갱신주기는 일 1회입니다.\\n※ 금융위원회의 모든 API는 데이터 보유기관으로부터 데이터를 연계받아 수집 후 개방하고 있습니다.\\n금융위원회에서 제공하는 모든 서비스는 실시간이 아니며, 데이터 갱신은 기준일자로부터 영업일 하루 뒤 오후 1시 이후에 업데이트됩니다.\\n예를 들어, 금요일 데이터는 차주 월요일에 제공됩니다. (월요일이 공휴일인 경우, 다음 영업일에 제공됩니다)",
+  "base_url": "https://apis.data.go.kr/1160100/service/GetStockSecuritiesInfoService",
+  "source": "swagger",
+  "operations": [
+    {
+      "path": "/getStockPriceInfo",
+      "method": "GET",
+      "operation_id": "getStockPriceInfo",
+      "summary": "주식시세",
+      "description": "KRX에 상장된 주식의 시세 정보를 제공",
+      "parameters": [
+        {
+          "name": "numOfRows",
+          "name_kr": "한 페이지 결과 수",
+          "type": "integer",
+          "required": false,
+          "description": "한 페이지 결과 수"
+        },
+        {
+          "name": "pageNo",
+          "name_kr": "페이지 번호",
+          "type": "integer",
+          "required": false,
+          "description": "페이지 번호"
+        },
+        {
+          "name": "basDt",
+          "name_kr": "검색값과 기준일자가 일치하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "검색값과 기준일자가 일치하는 데이터를 검색"
+        },
+        {
+          "name": "beginBasDt",
+          "name_kr": "기준일자가 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "기준일자가 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endBasDt",
+          "name_kr": "기준일자가 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "기준일자가 검색값보다 작은 데이터를 검색"
+        },
+        {
+          "name": "likeBasDt",
+          "name_kr": "기준일자값이 검색값을 포함하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "기준일자값이 검색값을 포함하는 데이터를 검색"
+        },
+        {
+          "name": "likeSrtnCd",
+          "name_kr": "단축코드가 검색값을 포함하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "단축코드가 검색값을 포함하는 데이터를 검색"
+        },
+        {
+          "name": "isinCd",
+          "name_kr": "검색값과 ISIN코드이 일치하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "검색값과 ISIN코드이 일치하는 데이터를 검색"
+        },
+        {
+          "name": "likeIsinCd",
+          "name_kr": "ISIN코드가 검색값을 포함하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "ISIN코드가 검색값을 포함하는 데이터를 검색"
+        },
+        {
+          "name": "itmsNm",
+          "name_kr": "검색값과 종목명이 일치하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "검색값과 종목명이 일치하는 데이터를 검색"
+        },
+        {
+          "name": "likeItmsNm",
+          "name_kr": "종목명이 검색값을 포함하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "종목명이 검색값을 포함하는 데이터를 검색"
+        },
+        {
+          "name": "mrktCls",
+          "name_kr": "검색값과 시장구분이 일치하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "검색값과 시장구분이 일치하는 데이터를 검색"
+        },
+        {
+          "name": "beginVs",
+          "name_kr": "대비가 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "대비가 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endVs",
+          "name_kr": "대비가 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "대비가 검색값보다 작은 데이터를 검색"
+        },
+        {
+          "name": "beginFltRt",
+          "name_kr": "등락률이 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "등락률이 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endFltRt",
+          "name_kr": "등락률이 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "등락률이 검색값보다 작은 데이터를 검색"
+        },
+        {
+          "name": "beginTrqu",
+          "name_kr": "거래량이 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "거래량이 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endTrqu",
+          "name_kr": "거래량이 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "거래량이 검색값보다 작은 데이터를 검색"
+        },
+        {
+          "name": "beginTrPrc",
+          "name_kr": "거래대금이 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "거래대금이 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endTrPrc",
+          "name_kr": "거래대금이 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "거래대금이 검색값보다 작은 데이터를 검색"
+        },
+        {
+          "name": "beginLstgStCnt",
+          "name_kr": "상장주식수가 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "상장주식수가 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endLstgStCnt",
+          "name_kr": "상장주식수가 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "상장주식수가 검색값보다 작은 데이터를 검색"
+        },
+        {
+          "name": "beginMrktTotAmt",
+          "name_kr": "시가총액이 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "시가총액이 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endMrktTotAmt",
+          "name_kr": "시가총액이 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "시가총액이 검색값보다 작은 데이터를 검색"
+        }
+      ],
+      "response_fields": [
+        {
+          "name": "itmsNm",
+          "type": "string",
+          "description": "유가증권 국제인증 고유번호 코드 이름"
+        },
+        {
+          "name": "mrktCtg",
+          "type": "string",
+          "description": "주식의 시장 구분 (KOSPI/KOSDAQ/KONEX 중 1)"
+        },
+        {
+          "name": "clpr",
+          "type": "string",
+          "description": "정규시장의 매매시간종료시까지 형성되는 최종가격"
+        },
+        {
+          "name": "vs",
+          "type": "number",
+          "description": "전일 대비 등락"
+        },
+        {
+          "name": "fltRt",
+          "type": "number",
+          "description": "전일 대비 등락에 따른 비율"
+        },
+        {
+          "name": "mkp",
+          "type": "number",
+          "description": "정규시장의 매매시간개시후 형성되는 최초가격"
+        },
+        {
+          "name": "hipr",
+          "type": "number",
+          "description": "하루 중 가격의 최고치"
+        },
+        {
+          "name": "lopr",
+          "type": "number",
+          "description": "하루 중 가격의 최저치"
+        },
+        {
+          "name": "trqu",
+          "type": "number",
+          "description": "체결수량의 누적 합계"
+        },
+        {
+          "name": "trPrc",
+          "type": "number",
+          "description": "거래건 별 체결가격 * 체결수량의 누적 합계"
+        },
+        {
+          "name": "lstgStCnt",
+          "type": "number",
+          "description": "종목의 상장주식수"
+        },
+        {
+          "name": "basDt",
+          "type": "string",
+          "description": "기준일자"
+        },
+        {
+          "name": "srtnCd",
+          "type": "string",
+          "description": "종목 코드보다 짧으면서 유일성이 보장되는 코드(6자리)"
+        },
+        {
+          "name": "isinCd",
+          "type": "string",
+          "description": "국제 채권 식별 번호. 유가증권(채권)의 국제인증 고유번호"
+        },
+        {
+          "name": "mrktTotAmt",
+          "type": "number",
+          "description": "종가 * 상장주식수"
+        }
+      ]
+    },
+    {
+      "path": "/getPreemptiveRightCertificatePriceInfo",
+      "method": "GET",
+      "operation_id": "getPreemptiveRightCertificatePriceInfo",
+      "summary": "신주인수권증서시세",
+      "description": "KRX에 상장된 신주인수권증서시세 정보를 제공",
+      "parameters": [
+        {
+          "name": "numOfRows",
+          "name_kr": "한 페이지 결과 수",
+          "type": "integer",
+          "required": false,
+          "description": "한 페이지 결과 수"
+        },
+        {
+          "name": "pageNo",
+          "name_kr": "페이지 번호",
+          "type": "integer",
+          "required": false,
+          "description": "페이지 번호"
+        },
+        {
+          "name": "basDt",
+          "name_kr": "검색값과 기준일자가 일치하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "검색값과 기준일자가 일치하는 데이터를 검색"
+        },
+        {
+          "name": "beginBasDt",
+          "name_kr": "기준일자가 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "기준일자가 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endBasDt",
+          "name_kr": "기준일자가 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "기준일자가 검색값보다 작은 데이터를 검색"
+        },
+        {
+          "name": "likeBasDt",
+          "name_kr": "기준일자값이 검색값을 포함하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "기준일자값이 검색값을 포함하는 데이터를 검색"
+        },
+        {
+          "name": "likeSrtnCd",
+          "name_kr": "단축코드가 검색값을 포함하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "단축코드가 검색값을 포함하는 데이터를 검색"
+        },
+        {
+          "name": "isinCd",
+          "name_kr": "검색값과 ISIN코드이 일치하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "검색값과 ISIN코드이 일치하는 데이터를 검색"
+        },
+        {
+          "name": "likeIsinCd",
+          "name_kr": "ISIN코드가 검색값을 포함하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "ISIN코드가 검색값을 포함하는 데이터를 검색"
+        },
+        {
+          "name": "itmsNm",
+          "name_kr": "검색값과 종목명이 일치하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "검색값과 종목명이 일치하는 데이터를 검색"
+        },
+        {
+          "name": "likeItmsNm",
+          "name_kr": "종목명이 검색값을 포함하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "종목명이 검색값을 포함하는 데이터를 검색"
+        },
+        {
+          "name": "mrktCtg",
+          "name_kr": "검색값과 종목명이 일치하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "검색값과 종목명이 일치하는 데이터를 검색"
+        },
+        {
+          "name": "beginVs",
+          "name_kr": "대비가 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "대비가 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endVs",
+          "name_kr": "대비가 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "대비가 검색값보다 작은 데이터를 검색"
+        },
+        {
+          "name": "beginFltRt",
+          "name_kr": "등락률이 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "등락률이 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endFltRt",
+          "name_kr": "등락률이 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "등락률이 검색값보다 작은 데이터를 검색"
+        },
+        {
+          "name": "beginTrqu",
+          "name_kr": "거래량이 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "거래량이 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endTrqu",
+          "name_kr": "거래량이 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "거래량이 검색값보다 작은 데이터를 검색"
+        },
+        {
+          "name": "beginTrPrc",
+          "name_kr": "거래대금이 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "거래대금이 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endTrPrc",
+          "name_kr": "거래대금이 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "거래대금이 검색값보다 작은 데이터를 검색"
+        },
+        {
+          "name": "beginMrktTotAmt",
+          "name_kr": "시가총액이 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "시가총액이 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endMrktTotAmt",
+          "name_kr": "시가총액이 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "시가총액이 검색값보다 작은 데이터를 검색"
+        },
+        {
+          "name": "likePurRgtScrtItmsCd",
+          "name_kr": "목적주권_종목코드가 검색값을 포함하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "목적주권_종목코드가 검색값을 포함하는 데이터를 검색"
+        },
+        {
+          "name": "purRgtScrtItmsNm",
+          "name_kr": "검색값과 목적주권_종목명이 일치하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "검색값과 목적주권_종목명이 일치하는 데이터를 검색"
+        },
+        {
+          "name": "likePurRgtScrtItmsNm",
+          "name_kr": "목적주권_종목명이 검색값을 포함하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "목적주권_종목명이 검색값을 포함하는 데이터를 검색"
+        }
+      ],
+      "response_fields": [
+        {
+          "name": "basDt",
+          "type": "string",
+          "description": "기준일자"
+        },
+        {
+          "name": "srtnCd",
+          "type": "string",
+          "description": "종목 코드보다 짧으면서 유일성이 보장되는 코드(6자리)"
+        },
+        {
+          "name": "isinCd",
+          "type": "string",
+          "description": "국제 채권 식별 번호. 유가증권(채권)의 국제인증 고유번호"
+        },
+        {
+          "name": "itmsNm",
+          "type": "string",
+          "description": "유가증권 국제인증 고유번호 코드 이름"
+        },
+        {
+          "name": "mrktCtg",
+          "type": "string",
+          "description": "시장 구분 (KOSPI/KOSDAQ/KONEX 중 1)"
+        },
+        {
+          "name": "mrktTotAmt",
+          "type": "number",
+          "description": "종가 * 상장증서수"
+        },
+        {
+          "name": "lstgCtfCnt",
+          "type": "number",
+          "description": "신주인수권증서의 상장증서수"
+        },
+        {
+          "name": "nstIssPrc",
+          "type": "number",
+          "description": "신주인수권증서의 신주발행가"
+        },
+        {
+          "name": "dltDt",
+          "type": "string",
+          "description": "신주인수권증서의 상장폐지일"
+        },
+        {
+          "name": "purRgtScrtItmsCd",
+          "type": "string",
+          "description": "신주인수권증서의 목적주권 종목코드"
+        },
+        {
+          "name": "purRgtScrtItmsNm",
+          "type": "string",
+          "description": "신주인수권증서의 목적주권 종목명"
+        },
+        {
+          "name": "purRgtScrtItmsClpr",
+          "type": "number",
+          "description": "신주인수권증서의 목적주권 종가"
+        },
+        {
+          "name": "clpr",
+          "type": "number",
+          "description": "정규시장의 매매시간종료시까지 형성되는 최종가격"
+        },
+        {
+          "name": "vs",
+          "type": "number",
+          "description": "전일 대비 등락"
+        },
+        {
+          "name": "fltRt",
+          "type": "number",
+          "description": "전일 대비 등락에 따른 비율"
+        },
+        {
+          "name": "mkp",
+          "type": "number",
+          "description": "정규시장의 매매시간개시후 형성되는 최초가격"
+        },
+        {
+          "name": "hipr",
+          "type": "number",
+          "description": "하루 중 가격의 최고치"
+        },
+        {
+          "name": "lopr",
+          "type": "number",
+          "description": "하루 중 가격의 최저치"
+        },
+        {
+          "name": "trqu",
+          "type": "number",
+          "description": "체결수량의 누적 합계"
+        },
+        {
+          "name": "trPrc",
+          "type": "number",
+          "description": "거래건 별 체결가격 * 체결수량의 누적 합계"
+        }
+      ]
+    },
+    {
+      "path": "/getSecuritiesPriceInfo",
+      "method": "GET",
+      "operation_id": "getSecuritiesPriceInfo",
+      "summary": "수익증권시세",
+      "description": "KRX에 상장된 수익증권의 시세 정보를 제공",
+      "parameters": [
+        {
+          "name": "numOfRows",
+          "name_kr": "한 페이지 결과 수",
+          "type": "integer",
+          "required": false,
+          "description": "한 페이지 결과 수"
+        },
+        {
+          "name": "pageNo",
+          "name_kr": "페이지 번호",
+          "type": "integer",
+          "required": false,
+          "description": "페이지 번호"
+        },
+        {
+          "name": "basDt",
+          "name_kr": "검색값과 기준일자가 일치하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "검색값과 기준일자가 일치하는 데이터를 검색"
+        },
+        {
+          "name": "beginBasDt",
+          "name_kr": "기준일자가 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "기준일자가 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endBasDt",
+          "name_kr": "기준일자가 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "기준일자가 검색값보다 작은 데이터를 검색"
+        },
+        {
+          "name": "likeBasDt",
+          "name_kr": "기준일자값이 검색값을 포함하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "기준일자값이 검색값을 포함하는 데이터를 검색"
+        },
+        {
+          "name": "likeSrtnCd",
+          "name_kr": "단축코드가 검색값을 포함하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "단축코드가 검색값을 포함하는 데이터를 검색"
+        },
+        {
+          "name": "isinCd",
+          "name_kr": "검색값과 ISIN코드이 일치하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "검색값과 ISIN코드이 일치하는 데이터를 검색"
+        },
+        {
+          "name": "likeIsinCd",
+          "name_kr": "ISIN코드가 검색값을 포함하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "ISIN코드가 검색값을 포함하는 데이터를 검색"
+        },
+        {
+          "name": "itmsNm",
+          "name_kr": "검색값과 종목명이 일치하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "검색값과 종목명이 일치하는 데이터를 검색"
+        },
+        {
+          "name": "likeItmsNm",
+          "name_kr": "종목명이 검색값을 포함하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "종목명이 검색값을 포함하는 데이터를 검색"
+        },
+        {
+          "name": "beginVs",
+          "name_kr": "대비가 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "대비가 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endVs",
+          "name_kr": "대비가 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "대비가 검색값보다 작은 데이터를 검색"
+        },
+        {
+          "name": "beginFltRt",
+          "name_kr": "등락률이 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "등락률이 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endFltRt",
+          "name_kr": "등락률이 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "등락률이 검색값보다 작은 데이터를 검색"
+        },
+        {
+          "name": "beginTrqu",
+          "name_kr": "거래량이 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "거래량이 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endTrqu",
+          "name_kr": "거래량이 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "거래량이 검색값보다 작은 데이터를 검색"
+        },
+        {
+          "name": "beginTrPrc",
+          "name_kr": "거래대금이 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "거래대금이 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endTrPrc",
+          "name_kr": "거래대금이 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "거래대금이 검색값보다 작은 데이터를 검색"
+        },
+        {
+          "name": "beginStLstgCnt",
+          "name_kr": "상장주식수가 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "상장주식수가 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endStLstgCnt",
+          "name_kr": "상장주식수가 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "상장주식수가 검색값보다 작은 데이터를 검색"
+        },
+        {
+          "name": "beginMrktTotAmt",
+          "name_kr": "시가총액이 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "시가총액이 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endMrktTotAmt",
+          "name_kr": "시가총액이 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "시가총액이 검색값보다 작은 데이터를 검색"
+        }
+      ],
+      "response_fields": [
+        {
+          "name": "vs",
+          "type": "number",
+          "description": "전일 대비 등락"
+        },
+        {
+          "name": "fltRt",
+          "type": "number",
+          "description": "전일 대비 등락에 따른 비율"
+        },
+        {
+          "name": "mkp",
+          "type": "number",
+          "description": "정규시장의 매매시간개시후 형성되는 최초가격"
+        },
+        {
+          "name": "lopr",
+          "type": "number",
+          "description": "하루 중 가격의 최저치"
+        },
+        {
+          "name": "trqu",
+          "type": "number",
+          "description": "체결수량의 누적 합계"
+        },
+        {
+          "name": "trPrc",
+          "type": "number",
+          "description": "거래건 별 체결가격 * 체결수량의 누적 합계"
+        },
+        {
+          "name": "stLstgCnt",
+          "type": "number",
+          "description": "수익증권의 상장좌수"
+        },
+        {
+          "name": "mrktTotAmt",
+          "type": "number",
+          "description": "종가 * 상장좌수"
+        },
+        {
+          "name": "basDt",
+          "type": "string",
+          "description": "기준일자"
+        },
+        {
+          "name": "srtnCd",
+          "type": "string",
+          "description": "종목 코드보다 짧으면서 유일성이 보장되는 코드(6자리)"
+        },
+        {
+          "name": "isinCd",
+          "type": "string",
+          "description": "국제 채권 식별 번호. 유가증권(채권)의 국제인증 고유번호"
+        },
+        {
+          "name": "itmsNm",
+          "type": "string",
+          "description": "유가증권 국제인증 고유번호 코드 이름"
+        },
+        {
+          "name": "clpr",
+          "type": "number",
+          "description": "정규시장의 매매시간종료시까지 형성되는 최종가격"
+        },
+        {
+          "name": "hipr",
+          "type": "number",
+          "description": "하루 중 가격의 최고치"
+        }
+      ]
+    },
+    {
+      "path": "/getPreemptiveRightSecuritiesPriceInfo",
+      "method": "GET",
+      "operation_id": "getPreemptiveRightSecuritiesPriceInfo",
+      "summary": "신주인수권증권시세",
+      "description": "KRX에 상장된 신주인수권증권시세 정보를 제공",
+      "parameters": [
+        {
+          "name": "numOfRows",
+          "name_kr": "한 페이지 결과 수",
+          "type": "string",
+          "required": false,
+          "description": "한 페이지 결과 수"
+        },
+        {
+          "name": "pageNo",
+          "name_kr": "페이지 번호",
+          "type": "string",
+          "required": false,
+          "description": "페이지 번호"
+        },
+        {
+          "name": "basDt",
+          "name_kr": "검색값과 기준일자가 일치하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "검색값과 기준일자가 일치하는 데이터를 검색"
+        },
+        {
+          "name": "beginBasDt",
+          "name_kr": "기준일자가 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "기준일자가 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endBasDt",
+          "name_kr": "기준일자가 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "기준일자가 검색값보다 작은 데이터를 검색"
+        },
+        {
+          "name": "likeBasDt",
+          "name_kr": "기준일자값이 검색값을 포함하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "기준일자값이 검색값을 포함하는 데이터를 검색"
+        },
+        {
+          "name": "likeSrtnCd",
+          "name_kr": "단축코드가 검색값을 포함하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "단축코드가 검색값을 포함하는 데이터를 검색"
+        },
+        {
+          "name": "isinCd",
+          "name_kr": "검색값과 ISIN코드이 일치하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "검색값과 ISIN코드이 일치하는 데이터를 검색"
+        },
+        {
+          "name": "likeIsinCd",
+          "name_kr": "ISIN코드가 검색값을 포함하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "ISIN코드가 검색값을 포함하는 데이터를 검색"
+        },
+        {
+          "name": "itmsNm",
+          "name_kr": "검색값과 종목명이 일치하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "검색값과 종목명이 일치하는 데이터를 검색"
+        },
+        {
+          "name": "likeItmsNm",
+          "name_kr": "종목명이 검색값을 포함하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "종목명이 검색값을 포함하는 데이터를 검색"
+        },
+        {
+          "name": "mrktCtg",
+          "name_kr": "검색값과 시장구분이 일치하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "검색값과 시장구분이 일치하는 데이터를 검색"
+        },
+        {
+          "name": "beginVs",
+          "name_kr": "대비가 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "대비가 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endVs",
+          "name_kr": "대비가 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "대비가 검색값보다 작은 데이터를 검색"
+        },
+        {
+          "name": "beginFltRt",
+          "name_kr": "등락률이 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "등락률이 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endFltRt",
+          "name_kr": "등락률이 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "등락률이 검색값보다 작은 데이터를 검색"
+        },
+        {
+          "name": "beginTrqu",
+          "name_kr": "거래량이 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "거래량이 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endTrqu",
+          "name_kr": "거래량이 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "거래량이 검색값보다 작은 데이터를 검색"
+        },
+        {
+          "name": "beginTrPrc",
+          "name_kr": "거래대금이 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "거래대금이 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endTrPrc",
+          "name_kr": "거래대금이 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "거래대금이 검색값보다 작은 데이터를 검색"
+        },
+        {
+          "name": "beginMrktTotAmt",
+          "name_kr": "시가총액이 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "시가총액이 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endMrktTotAmt",
+          "name_kr": "시가총액이 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "시가총액이 검색값보다 작은 데이터를 검색"
+        },
+        {
+          "name": "beginLstgScrtCnt",
+          "name_kr": "상장증권수가 검색값보다 크거나 같은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "상장증권수가 검색값보다 크거나 같은 데이터를 검색"
+        },
+        {
+          "name": "endLstgScrtCnt",
+          "name_kr": "상장증권수가 검색값보다 작은 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "상장증권수가 검색값보다 작은 데이터를 검색"
+        },
+        {
+          "name": "likePurRgtScrtItmsCd",
+          "name_kr": "목적주권_종목코드가 검색값을 포함하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "목적주권_종목코드가 검색값을 포함하는 데이터를 검색"
+        },
+        {
+          "name": "purRgtScrtItmsNm",
+          "name_kr": "검색값과 목적주권_종목명이 일치하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "검색값과 목적주권_종목명이 일치하는 데이터를 검색"
+        },
+        {
+          "name": "likePurRgtScrtItmsNm",
+          "name_kr": "목적주권_종목명이 검색값을 포함하는 데이터를 검색",
+          "type": "string",
+          "required": false,
+          "description": "목적주권_종목명이 검색값을 포함하는 데이터를 검색"
+        }
+      ],
+      "response_fields": [
+        {
+          "name": "fltRt",
+          "type": "number",
+          "description": "전일 대비 등락에 따른 비율"
+        },
+        {
+          "name": "mkp",
+          "type": "number",
+          "description": "정규시장의 매매시간개시후 형성되는 최초가격"
+        },
+        {
+          "name": "basDt",
+          "type": "string",
+          "description": "기준 일자"
+        },
+        {
+          "name": "clpr",
+          "type": "number",
+          "description": "정규시장의 매매시간종료시까지 형성되는 최종가격"
+        },
+        {
+          "name": "exertPric",
+          "type": "number",
+          "description": "권리를 행사할 때 적용되는 가격"
+        },
+        {
+          "name": "subtPdSttgDt",
+          "type": "string",
+          "description": "신주인수권증권의 존속기간 시작일"
+        },
+        {
+          "name": "purRgtScrtItmsCd",
+          "type": "string",
+          "description": "신주인수권증권의 목적주권 종목코드"
+        },
+        {
+          "name": "subtPdEdDt",
+          "type": "string",
+          "description": "신주인수권증권의 존속기간 종료일"
+        },
+        {
+          "name": "trPrc",
+          "type": "number",
+          "description": "거래건 별 체결가격 * 체결수량의 누적 합계"
+        },
+        {
+          "name": "mrktTotAmt",
+          "type": "number",
+          "description": "종가 * 상장증권수"
+        },
+        {
+          "name": "lstgScrtCnt",
+          "type": "number",
+          "description": "신주인수권증권의 상장증권수"
+        },
+        {
+          "name": "srtnCd",
+          "type": "string",
+          "description": "종목 코드보다 짧으면서 유일성이 보장되는 코드(6자리)"
+        },
+        {
+          "name": "isinCd",
+          "type": "string",
+          "description": "국제 채권 식별 번호. 유가증권(채권)의 국제인증 고유번호"
+        },
+        {
+          "name": "vs",
+          "type": "number",
+          "description": "전일 대비 등락"
+        },
+        {
+          "name": "purRgtScrtItmsNm",
+          "type": "string",
+          "description": "신주인수권증권의 목적주권 종목명"
+        },
+        {
+          "name": "purRgtScrtItmsClpr",
+          "type": "number",
+          "description": "신주인수권증권의 목적주권 종가"
+        },
+        {
+          "name": "itmsNm",
+          "type": "string",
+          "description": "유가증권 국제인증 고유번호 코드 이름"
+        },
+        {
+          "name": "mrktCtg",
+          "type": "string",
+          "description": "시장 구분 (KOSPI/KOSDAQ/KONEX 중 1)"
+        },
+        {
+          "name": "hipr",
+          "type": "number",
+          "description": "하루 중 가격의 최고치"
+        },
+        {
+          "name": "lopr",
+          "type": "number",
+          "description": "하루 중 가격의 최저치"
+        },
+        {
+          "name": "trqu",
+          "type": "number",
+          "description": "체결수량의 누적 합계"
+        }
+      ]
+    }
+  ]
+}

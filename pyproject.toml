@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pub-api-client"
+version = "0.1.0"
+description = "Python client for Korea's 공공데이터포털 (data.go.kr) — Agent Infrastructure for Korean public data"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+codegen = ["jinja2>=3.1"]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+    "ruff",
+    "jinja2>=3.1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pub_api_client"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

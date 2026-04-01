@@ -1,0 +1,103 @@
+"""{{ spec.title }} API 클라이언트.
+
+API ID: {{ spec.api_id }}
+Base URL: {{ spec.base_url }}
+오퍼레이션: {{ spec.operations | length }}개
+{% for op in spec.operations %}
+- {{ op.summary }} ({{ op.operation_id }})
+{% endfor %}
+
+자동 생성됨 — 직접 수정하지 마세요. tools/codegen.py로 재생성하세요.
+"""
+
+from __future__ import annotations
+
+from typing import Any, Iterator
+
+from pub_api_client.core.base import AsyncBaseClient, BaseClient
+
+
+def _compact(**kwargs: Any) -> dict[str, Any]:
+    return {k: v for k, v in kwargs.items() if v is not None}
+
+
+class {{ class_name }}(BaseClient):
+    """{{ spec.title }}"""
+
+    def __init__(self, service_key: str, **kwargs: Any):
+        super().__init__(
+            service_key,
+            base_url="{{ spec.base_url }}",
+            **kwargs,
+        )
+{% for op in spec.operations %}
+
+    # --- {{ op.summary }} ({{ op.operation_id }}) ---
+
+    def get_{{ op.method_name }}(
+        self,
+{% for p in op.params_filtered %}
+        {{ p.snake }}: {{ p.py_type }} = None,
+{% endfor %}
+        num_of_rows: int = 100,
+        page_no: int = 1,
+        **kwargs: Any,
+    ) -> list[dict[str, Any]]:
+        """{{ op.summary }}
+        {% if op.description and op.description != op.summary %}
+        {{ op.description }}
+        {% endif %}"""
+        params = _compact(
+{% for p in op.params_filtered %}
+            {{ p.name }}={{ p.snake }},
+{% endfor %}
+            numOfRows=num_of_rows,
+            pageNo=page_no,
+            **kwargs,
+        )
+        return self.get_items("{{ op.operation_id }}", params)
+
+    def iter_{{ op.method_name }}(self, **kwargs: Any) -> Iterator[dict[str, Any]]:
+        """{{ op.summary }} — 전체 페이지 순회"""
+        return self.iter_all("{{ op.operation_id }}", _compact(**kwargs))
+{% endfor %}
+
+
+class Async{{ class_name }}(AsyncBaseClient):
+    """{{ spec.title }} 비동기 클라이언트"""
+
+    def __init__(self, service_key: str, **kwargs: Any):
+        super().__init__(
+            service_key,
+            base_url="{{ spec.base_url }}",
+            **kwargs,
+        )
+{% for op in spec.operations %}
+
+    async def get_{{ op.method_name }}(
+        self,
+{% for p in op.params_filtered %}
+        {{ p.snake }}: {{ p.py_type }} = None,
+{% endfor %}
+        num_of_rows: int = 100,
+        page_no: int = 1,
+        **kwargs: Any,
+    ) -> list[dict[str, Any]]:
+        """{{ op.summary }}
+        {% if op.description and op.description != op.summary %}
+        {{ op.description }}
+        {% endif %}"""
+        params = _compact(
+{% for p in op.params_filtered %}
+            {{ p.name }}={{ p.snake }},
+{% endfor %}
+            numOfRows=num_of_rows,
+            pageNo=page_no,
+            **kwargs,
+        )
+        return await self.get_items("{{ op.operation_id }}", params)
+
+    def iter_{{ op.method_name }}(self, **kwargs: Any):
+        """{{ op.summary }} — 전체 페이지 순회"""
+        return self.iter_all("{{ op.operation_id }}", _compact(**kwargs))
+{% endfor %}

@@ -1,0 +1,134 @@
+{
+  "api_id": "15126469",
+  "title": "국토교통부_아파트 매매 실거래가 자료",
+  "description": "「부동산 거래신고 등에 관한 법률」에 따라 신고된 자료로서 행정표준코드관리시스템(www.code.go.kr)의 법정동 코드 중 앞5자리(예시 : 서울 종로구 - 11110), 계약년월 6자리(예시 : 201801)로 해당 지역, 해당 기간의 아파트 매매 신고정보를 조회할 수 있습니다.\\n\\n* 공개내용 중 개인정보보호를 위해 아파트의 층정보만 제공되며, 소유권 이전등기 완료된 건에 한하여 동정보가 추가적으로 공개됩니다.",
+  "base_url": "https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade",
+  "source": "swagger",
+  "operations": [
+    {
+      "path": "/getRTMSDataSvcAptTrade",
+      "method": "GET",
+      "operation_id": "getRTMSDataSvcAptTrade",
+      "summary": "아파트 매매 실거래가 공개 자료",
+      "description": "부동산 거래신고에 관한 법률에 따라 신고된 거래의 실거래 자료를 제공",
+      "parameters": [
+        {
+          "name": "LAWD_CD",
+          "name_kr": "지역코드, 각 지역별 코드 행정표준코드관리시스템(www.code.go.kr)의 법정동코드 10자리 중 앞 5자리",
+          "type": "number",
+          "required": true,
+          "description": "지역코드, 각 지역별 코드 행정표준코드관리시스템(www.code.go.kr)의 법정동코드 10자리 중 앞 5자리"
+        },
+        {
+          "name": "DEAL_YMD",
+          "name_kr": "계약월, 실거래 자료의 계약년월(6자리)",
+          "type": "number",
+          "required": true,
+          "description": "계약월, 실거래 자료의 계약년월(6자리)"
+        }
+      ],
+      "response_fields": [
+        {
+          "name": "sggCd",
+          "type": "string",
+          "description": "지역코드"
+        },
+        {
+          "name": "umdNm",
+          "type": "string",
+          "description": "법정동"
+        },
+        {
+          "name": "aptNm",
+          "type": "string",
+          "description": "단지명"
+        },
+        {
+          "name": "jibun",
+          "type": "string",
+          "description": "지번"
+        },
+        {
+          "name": "excluUseAr",
+          "type": "string",
+          "description": "전용면적"
+        },
+        {
+          "name": "dealYear",
+          "type": "string",
+          "description": "계약년도"
+        },
+        {
+          "name": "dealMonth",
+          "type": "string",
+          "description": "계약월"
+        },
+        {
+          "name": "dealDay",
+          "type": "string",
+          "description": "계약일"
+        },
+        {
+          "name": "dealAmount",
+          "type": "string",
+          "description": "거래금액(만원)"
+        },
+        {
+          "name": "floor",
+          "type": "string",
+          "description": "층"
+        },
+        {
+          "name": "buildYear",
+          "type": "string",
+          "description": "건축년도"
+        },
+        {
+          "name": "cdealType",
+          "type": "string",
+          "description": "해제여부"
+        },
+        {
+          "name": "cdealDay",
+          "type": "string",
+          "description": "해제사유발생일"
+        },
+        {
+          "name": "dealingGbn",
+          "type": "string",
+          "description": "거래유형(중개 및 직거래 여부)"
+        },
+        {
+          "name": "estateAgentSggNm",
+          "type": "string",
+          "description": "중개사소재지(시군구 단위)"
+        },
+        {
+          "name": "rgstDate",
+          "type": "string",
+          "description": "등기일자"
+        },
+        {
+          "name": "aptDong",
+          "type": "string",
+          "description": "아파트 동명"
+        },
+        {
+          "name": "slerGbn",
+          "type": "string",
+          "description": "거래주체정보_매도자(개인/법인/공공기관/기타)"
+        },
+        {
+          "name": "buyerGbn",
+          "type": "string",
+          "description": "거래주체정보_매수자(개인/법인/공공기관/기타)"
+        },
+        {
+          "name": "landLeaseholdGbn",
+          "type": "string",
+          "description": "토지임대부 아파트 여부"
+        }
+      ]
+    }
+  ]
+}

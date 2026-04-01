@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-04-01T08:46:47.697391+00:00",
+  "total_cataloged": 12062,
+  "total_portal": 12062,
+  "asset_types": {
+    "link": {
+      "count": 4841,
+      "pct": 40.1,
+      "total_ops": 0
+    },
+    "rest_swagger": {
+      "count": 3912,
+      "pct": 32.4,
+      "total_ops": 6457
+    },
+    "rest_ajax": {
+      "count": 3145,
+      "pct": 26.1,
+      "total_ops": 5532
+    },
+    "rest_empty": {
+      "count": 80,
+      "pct": 0.7,
+      "total_ops": 0
+    },
+    "unreachable": {
+      "count": 76,
+      "pct": 0.6,
+      "total_ops": 0
+    },
+    "soap": {
+      "count": 6,
+      "pct": 0.0,
+      "total_ops": 35
+    },
+    "anomaly": {
+      "count": 2,
+      "pct": 0.0,
+      "total_ops": 0
+    }
+  },
+  "automation": {
+    "scrapable": 7057,
+    "scrapable_pct": 58.5,
+    "spec_extracted": 2,
+    "code_generated": 2,
+    "spec_coverage_pct": 0.03
+  }
+}
