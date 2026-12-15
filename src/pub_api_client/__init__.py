@@ -15,10 +15,12 @@ from pub_api_client.core.errors import (
     is_retryable_error,
 )
 from pub_api_client.datapan import (
+    AsyncDatapanClient,
     DatapanCallResult,
     DatapanClient,
     DatapanResolver,
     DatasetSpec,
+    ExecutionProvenance,
     HealthGate,
     HealthStatus,
     OperationSpec,
@@ -27,11 +29,13 @@ from pub_api_client.datapan import (
 
 __all__ = [
     "AsyncBaseClient",
+    "AsyncDatapanClient",
     "BaseClient",
     "DatapanCallResult",
     "DatapanClient",
     "DatapanResolver",
     "DatasetSpec",
+    "ExecutionProvenance",
     "HealthGate",
     "HealthStatus",
     "OperationSpec",

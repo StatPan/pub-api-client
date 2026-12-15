@@ -113,7 +113,7 @@ def raise_for_code(code: str, message: str) -> None:
 
 
 def is_retryable_error(exc: BaseException) -> bool:
-    """Prefect/오케스트레이터가 재시도할 일시 장애인지 판별한다."""
+    """오케스트레이터/재시도 정책이 재시도할 일시 장애인지 판별한다."""
     if isinstance(
         exc,
         (

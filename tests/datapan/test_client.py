@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import pathlib
 import tempfile
@@ -10,7 +11,7 @@ import httpx
 import pytest
 
 from pub_api_client.core.errors import RateLimitError, SourceRightsBlockedError, SpecBrokenError
-from pub_api_client.datapan.client import DatapanClient
+from pub_api_client.datapan.client import AsyncDatapanClient, DatapanClient, ExecutionProvenance
 from pub_api_client.datapan.health import HealthGate
 from pub_api_client.datapan.resolver import DatapanResolver
 
@@ -178,3 +179,162 @@ def test_datapan_client_maps_429_and_paginates_call_all() -> None:
         )
         rows = cpage.call_all("15084084", num_of_rows=1)
         assert rows == [{"id": 1}, {"id": 2}]
+
+
+def test_datapan_client_does_not_force_result_type_and_respects_format_params() -> None:
+    seen_params: list[dict[str, str]] = []
+
+    def api_handler(request: httpx.Request) -> httpx.Response:
+        seen_params.append(dict(request.url.params))
+        return httpx.Response(
+            200,
+            json={
+                "response": {
+                    "header": {"resultCode": "00", "resultMsg": "OK"},
+                    "body": {"items": {"item": [{"ok": True}]}, "totalCount": 1},
+                }
+            },
+        )
+
+    with tempfile.TemporaryDirectory() as tmp:
+        resolver = _make_local_resolver(pathlib.Path(tmp))
+        api_http = httpx.Client(transport=httpx.MockTransport(api_handler))
+
+        # Default result_type=None should not inject resultType.
+        default_client = DatapanClient(
+            "secret-k",
+            resolver=resolver,
+            health_gate=_health_gate("operational"),
+            http_client=api_http,
+        )
+        default_client.call("15084084", {"base_date": "20261215"})
+        default_client.call("15084084", {"base_date": "20261215", "dataType": "JSON"})
+
+        # Explicit result_type="json" injects resultType only when no format param exists.
+        typed_client = DatapanClient(
+            "secret-k",
+            resolver=resolver,
+            health_gate=_health_gate("operational"),
+            result_type="json",
+            http_client=api_http,
+        )
+        typed_client.call("15084084", {"base_date": "20261215"})
+        typed_client.call("15084084", {"base_date": "20261215", "dataType": "JSON"})
+
+        assert "resultType" not in seen_params[0]
+        assert seen_params[1]["dataType"] == "JSON"
+        assert "resultType" not in seen_params[1]
+        assert seen_params[2]["resultType"] == "json"
+        assert seen_params[3]["dataType"] == "JSON"
+        assert "resultType" not in seen_params[3]
+
+
+def test_datapan_provenance_and_from_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    def api_handler(_request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200,
+            json={
+                "response": {
+                    "header": {"resultCode": "00", "resultMsg": "OK"},
+                    "body": {"items": {"item": [{"v": 1}, {"v": 2}]}, "totalCount": 2},
+                }
+            },
+        )
+
+    monkeypatch.delenv("DATA_GO_KR_SERVICE_KEY", raising=False)
+    with pytest.raises(ValueError, match="DATA_GO_KR_SERVICE_KEY"):
+        DatapanClient.from_env()
+
+    monkeypatch.setenv("DATA_GO_KR_SERVICE_KEY", "super-secret-env-key")
+    with tempfile.TemporaryDirectory() as tmp:
+        resolver = _make_local_resolver(pathlib.Path(tmp))
+        with DatapanClient.from_env(
+            resolver=resolver,
+            health_gate=_health_gate("operational"),
+            http_client=httpx.Client(transport=httpx.MockTransport(api_handler)),
+        ) as client:
+            result = client.call("15084084", {"base_date": "20261215"})
+
+        prov = result.provenance
+        assert isinstance(prov, ExecutionProvenance)
+        as_dict = prov.to_dict()
+        assert as_dict["dataset_id"] == "15084084"
+        assert as_dict["operation_id"] == "op_v2"
+        assert as_dict["health_status"] == "operational"
+        assert as_dict["item_count"] == 2
+        assert "super-secret-env-key" not in json.dumps(as_dict)
+        md = prov.to_markdown()
+        assert "15084084" in md
+        assert "`item_count` | `2`" in md
+        assert "super-secret-env-key" not in md
+
+
+def test_async_datapan_client_call_pagination_and_errors() -> None:
+    def page_handler(request: httpx.Request) -> httpx.Response:
+        page_no = int(request.url.params.get("pageNo", "1"))
+        return httpx.Response(
+            200,
+            json={
+                "response": {
+                    "header": {"resultCode": "00", "resultMsg": "OK"},
+                    "body": {
+                        "items": {"item": [{"page": page_no}]},
+                        "totalCount": 2,
+                        "pageNo": page_no,
+                        "numOfRows": 1,
+                    },
+                }
+            },
+        )
+
+    def rate_handler(_request: httpx.Request) -> httpx.Response:
+        return httpx.Response(429, text="Too Many Requests")
+
+    async def run() -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            resolver = _make_local_resolver(pathlib.Path(tmp))
+
+            async with AsyncDatapanClient(
+                "async-secret",
+                resolver=resolver,
+                health_gate=_health_gate("operational"),
+                http_client=httpx.AsyncClient(
+                    transport=httpx.MockTransport(page_handler),
+                    follow_redirects=False,
+                ),
+            ) as client:
+                one = await client.call("15084084", {"dataType": "JSON"})
+                assert one.response.items == [{"page": 1}]
+                assert one.provenance.dataset_id == "15084084"
+
+                items = await client.call_items("15084084", {"dataType": "JSON"})
+                assert items == [{"page": 1}]
+
+                all_rows = await client.call_all("15084084", num_of_rows=1)
+                assert all_rows == [{"page": 1}, {"page": 2}]
+
+            async with AsyncDatapanClient(
+                "async-secret",
+                resolver=resolver,
+                health_gate=_health_gate("operational"),
+                http_client=httpx.AsyncClient(
+                    transport=httpx.MockTransport(rate_handler),
+                    follow_redirects=False,
+                ),
+            ) as rate_client:
+                with pytest.raises(RateLimitError):
+                    await rate_client.call("15084084")
+
+            async with AsyncDatapanClient(
+                "async-secret",
+                resolver=resolver,
+                health_gate=_health_gate("spec_broken"),
+                http_client=httpx.AsyncClient(
+                    transport=httpx.MockTransport(page_handler),
+                    follow_redirects=False,
+                ),
+            ) as broken_client:
+                with pytest.raises(SpecBrokenError):
+                    await broken_client.call("15084084")
+
+    asyncio.run(run())

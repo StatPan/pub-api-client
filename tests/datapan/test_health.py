@@ -60,6 +60,9 @@ def test_health_gate_caches_liveness_and_enforces_policies() -> None:
         assert ok.status == "operational"
         assert ok.registry_snapshot_date == "2026-12-11T06:22:00Z"
         assert ok.prober_version == "liveness-prober/v1.1"
+        assert ok.to_dict()["status"] == "operational"
+        assert ok.to_dict()["dataset_id"] == "15084084"
+        assert ok.to_dict()["monitored"] is True
         assert calls == 1
 
         # Cached across other datasets.

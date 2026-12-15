@@ -1,6 +1,11 @@
-"""Datapan Registry resolver, Health gate, and seamless Zone A client."""
+"""Datapan Registry resolver, Health gate, and seamless Zone A clients."""
 
-from pub_api_client.datapan.client import DatapanCallResult, DatapanClient
+from pub_api_client.datapan.client import (
+    AsyncDatapanClient,
+    DatapanCallResult,
+    DatapanClient,
+    ExecutionProvenance,
+)
 from pub_api_client.datapan.health import HealthGate, HealthPolicy, HealthStatus
 from pub_api_client.datapan.resolver import (
     DatasetSpec,
@@ -10,10 +15,12 @@ from pub_api_client.datapan.resolver import (
 )
 
 __all__ = [
+    "AsyncDatapanClient",
     "DatapanCallResult",
     "DatapanClient",
     "DatapanResolver",
     "DatasetSpec",
+    "ExecutionProvenance",
     "HealthGate",
     "HealthPolicy",
     "HealthStatus",

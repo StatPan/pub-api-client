@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 import time
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from typing import Any, Literal
 
 import httpx
@@ -34,6 +34,10 @@ class HealthStatus:
     registry_snapshot_date: str | None
     prober_version: str | None
     monitored: bool
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return a JSON-serializable representation of this health observation."""
+        return asdict(self)
 
 
 class HealthGate:
