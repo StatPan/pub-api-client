@@ -138,3 +138,36 @@ Spec scraping:
 python tools/scraper.py 15094808
 python tools/scraper.py --list apis.txt
 ```
+
+## Datapan Resolver, Health Gate & Prefect
+
+Resolve verified `data.go.kr` endpoints via 1KB `datapan.dataset-resolver.v1` JSON (or `operation-manifest.json` fallback), gate calls on live `status.statpan.com/datapan/v1/liveness` (`spec_broken` fails fast before wasting quota), and enforce Zone A/B rights boundaries:
+
+```python
+from pub_api_client import DatapanClient, DatapanResolver, HealthGate
+
+with DatapanClient(
+    service_key="YOUR_DATA_GO_KR_KEY",
+    resolver=DatapanResolver(),
+    health_gate=HealthGate(),
+) as client:
+    items = client.call_items("15084084", {"base_date": "20261215", "base_time": "0500", "nx": 60, "ny": 127})
+```
+
+For Prefect flows (`pip install "pub-api-client[prefect]"`), use `@datapan_task` so `SpecBrokenError`, `RateLimitError` (`429`/`22`/`23`), and `AuthError` skip retries while transient timeouts/5xx retry cleanly:
+
+```python
+from prefect import flow
+from pub_api_client import DatapanClient
+from pub_api_client.prefect import datapan_task
+
+@datapan_task("15084084", retries=3, retry_delay_seconds=30)
+def fetch_forecast(client: DatapanClient, params: dict):
+    return client.call("15084084", params)
+
+@flow
+def weather_flow(service_key: str, params: dict):
+    with DatapanClient(service_key) as client:
+        return fetch_forecast(client, params)
+```
+
