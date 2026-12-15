@@ -138,3 +138,49 @@ Spec scraping:
 python tools/scraper.py 15094808
 python tools/scraper.py --list apis.txt
 ```
+
+## Datapan Resolver, Health Gate & Common Objects
+
+Resolve verified `data.go.kr` endpoints via 1KB `datapan.dataset-resolver.v1` JSON (or `operation-manifest.json` fallback), gate calls on live `status.statpan.com/datapan/v1/liveness` (`spec_broken` fails fast before wasting quota), enforce Zone A/B rights boundaries, and return JSON-safe `ExecutionProvenance` without coupling to any specific orchestrator:
+
+```python
+from pub_api_client import AsyncDatapanClient, DatapanClient
+
+# Synchronous usage (reads DATA_GO_KR_SERVICE_KEY by default)
+with DatapanClient.from_env() as client:
+    result = client.call(
+        "15084084",
+        {"base_date": "20261215", "base_time": "0500", "nx": 60, "ny": 127, "dataType": "JSON"},
+        operation="단기예보조회",
+    )
+    items = result.response.items
+    provenance = result.provenance.to_dict()  # key-free dict for logs/DBs/artifacts
+```
+
+```python
+import asyncio
+from pub_api_client import AsyncDatapanClient
+
+async def main():
+    async with AsyncDatapanClient.from_env() as client:
+        items = await client.call_all(
+            "15084084",
+            {"base_date": "20261215", "base_time": "0500", "nx": 60, "ny": 127, "dataType": "JSON"},
+            operation="단기예보조회",
+            max_pages=2,
+        )
+        return items
+
+asyncio.run(main())
+```
+
+Standalone resolver/health/retry primitives (`DatapanResolver`, `HealthGate`, `HealthStatus.to_dict()`, `is_retryable_error`) can be plugged directly into any workflow engine (Prefect, Airflow, Tenacity, custom scripts) with zero extra dependencies:
+
+```python
+from pub_api_client import DatapanResolver, HealthGate, is_retryable_error
+
+resolved = DatapanResolver().resolve_operation("15084084", operation="단기예보조회")
+health = HealthGate().check("15084084", policy="fail_on_spec_broken")
+print(resolved.operation.endpoint, health.to_dict())
+```
+
